@@ -1,0 +1,161 @@
+/* Card Flip Animation Styles */
+.card-container {
+  perspective: 1500px;
+  width: 100%;
+  max-width: 720px;
+  height: 450px; /* Fixed height */
+  margin: 0 auto;
+  position: relative;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .card-container {
+    height: 400px; /* Smaller height on mobile */
+  }
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  border-radius: 0.75rem;
+}
+
+.flipped .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  border-radius: 0.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.card-front {
+  background-color: white;
+  /* Front is visible by default */
+}
+
+.card-back {
+  background-color: #eef3fb;
+  transform: rotateY(180deg);
+}
+
+/* Card content layout */
+.card-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  width: 100%;
+  padding: 1.5rem;
+}
+
+.card-header {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.card-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: auto;
+  margin: 1rem 0;
+}
+
+.card-content-inner {
+  width: 100%;
+  max-width: 90%;
+}
+
+.card-footer {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.centerFooter {
+  justify-content: center;
+}
+
+/* Answer buttons specific styling */
+.answer-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  width: 100%;
+  padding: 0.5rem 0;
+}
+
+.answer-buttons button {
+  flex: 1;
+  max-width: 200px;
+}
+
+/* Ensure proper 3D rendering */
+.card-container {
+  transform-style: preserve-3d;
+}
+
+.card-front *,
+.card-back * {
+  transform-style: flat;
+}
+
+/* Improve performance with hardware acceleration */
+.card-inner {
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+/* Smooth transition for all interactive elements inside the card */
+.card-front button,
+.card-back button {
+  transition: all 0.2s ease;
+}
+
+/* Hover effect for better UX */
+.card-container:not(.flipped):hover .card-inner {
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  transform: translateY(-2px);
+}
+
+.flipped:hover .card-inner {
+  box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+  transform: rotateY(180deg);
+}
+
+/* Active state for when card is being clicked */
+.card-container:active .card-inner {
+  transform: scale(0.98);
+}
+
+.flipped:active .card-inner {
+  transform: rotateY(180deg) scale(0.98);
+}
+
+/* Fix for flipped elements - hide "Show Hint" and card counter on the back */
+.flipped .card-back .card-footer button:not(.answer-buttons button) {
+  display: none;
+}
+
+.flipped .card-back .card-footer div:not(.answer-buttons) {
+  display: none;
+} 
